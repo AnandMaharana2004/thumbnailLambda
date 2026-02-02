@@ -1,0 +1,19 @@
+declare module 'pdf-poppler' {
+  export interface ConvertOptions {
+    format?: 'jpeg' | 'png' | 'tiff' | 'ps' | 'eps' | 'pdf' | 'svg' | 'webp';
+    out_dir?: string;
+    out_prefix?: string;
+    page?: number | null;
+    scale?: number;
+    density?: number;
+    single_file?: boolean;
+    print_dialog?: boolean;
+  }
+
+  export function convert(file: string, opts: ConvertOptions): Promise<void>;
+  
+  export function info(file: string): Promise<{
+    pages: number;
+    [key: string]: any;
+  }>;
+}
